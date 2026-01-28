@@ -8,14 +8,19 @@ export const DatePickerControlled = () => {
   const [value, setValue] = useState([parseDate("2026-01-26")])
 
   return (
-    <DatePicker.Root value={value} onValueChange={(e) => setValue(e.value)}>
-      <DatePicker.Label>Label</DatePicker.Label>
+    <DatePicker.Root
+      value={value}
+      onValueChange={(e) => setValue(e.value)}
+      maxWidth="24rem"
+    >
+      <DatePicker.Label>Date of birth</DatePicker.Label>
       <DatePicker.Control>
         <DatePicker.Input />
-        <DatePicker.Trigger>
-          <LuCalendar />
-        </DatePicker.Trigger>
-        <DatePicker.ClearTrigger />
+        <DatePicker.IndicatorGroup>
+          <DatePicker.Trigger>
+            <LuCalendar />
+          </DatePicker.Trigger>
+        </DatePicker.IndicatorGroup>
       </DatePicker.Control>
       <Portal>
         <DatePicker.Positioner>
